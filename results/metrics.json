@@ -1,0 +1,445 @@
+{
+  "benchmark": "ScalarTensor_Bench",
+  "version": "1.0.0",
+  "author": "Khaled Alazab",
+  "generated_at_utc": "2026-12-19T01:58:01.743701+00:00",
+  "compute_backend": {
+    "backend": "numpy_analytical",
+    "torch_available": false,
+    "torch_version": null,
+    "torch_probe_note": "Skipped torch per Windows 11 Smart App Control policy; using pure vectorized NumPy analytical engine.",
+    "numpy_version": "2.5.5",
+    "python_version": "3.12.10",
+    "platform_info": "Windows-11-10.0.26300-SP0",
+    "requires_gradcheck": true
+  },
+  "analytical_gradcheck": {
+    "threshold": 1e-05,
+    "eps": 1e-06,
+    "overall_max_rel_error": 6.965357843410695e-07,
+    "all_passed": true,
+    "models": [
+      {
+        "model": "ImageOnlyNet",
+        "max_rel_error": 6.965357843410695e-07,
+        "passed": true,
+        "per_param_max_rel_error": {
+          "W_img": 6.965357843410695e-07,
+          "b_img": 1.5581470151354265e-07,
+          "W_out": 9.37137362726517e-09,
+          "b_out": 7.447245574015861e-10
+        }
+      },
+      {
+        "model": "NaiveConcatFusion",
+        "max_rel_error": 1.0906491502033843e-07,
+        "passed": true,
+        "per_param_max_rel_error": {
+          "W_img": 4.199611675479664e-08,
+          "b_img": 7.38197878574294e-09,
+          "W_gen": 1.0906491502033843e-07,
+          "b_gen": 3.2586547316530724e-08,
+          "W_out": 2.0664085876026046e-09,
+          "b_out": 3.2025811807517025e-10
+        }
+      },
+      {
+        "model": "AttentionGatedMMO",
+        "max_rel_error": 2.0789828094122763e-07,
+        "passed": true,
+        "per_param_max_rel_error": {
+          "W_img": 1.2602216038299242e-07,
+          "b_img": 3.8318114482889985e-08,
+          "W_gen": 1.0219134018391962e-08,
+          "b_gen": 1.3050549669149503e-08,
+          "W_g": 8.672940266960045e-08,
+          "b_g": 2.0789828094122763e-07,
+          "W_out": 3.1312237199638116e-09,
+          "b_out": 1.3943988649571826e-10
+        }
+      }
+    ]
+  },
+  "protocol": {
+    "d_img_sweep": [
+      64,
+      512,
+      2048
+    ],
+    "d_gen_snps": 68,
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "n_folds": 5,
+    "split_strategy": "GroupKFold (patient_id)",
+    "equity_gap_threshold": 0.05,
+    "n_epoch_gradient_rows": 9750
+  },
+  "cohort": {
+    "seed": 42,
+    "n_patients": 640,
+    "n_lesions": 1942,
+    "d_gen": 68,
+    "malignancy_prevalence": 0.4253,
+    "subgroup_lesion_counts": {
+      "FST I-II": 1217,
+      "FST III-IV": 481,
+      "FST V-VI": 244
+    },
+    "subgroup_patient_counts": {
+      "FST I-II": 403,
+      "FST III-IV": 158,
+      "FST V-VI": 79
+    }
+  },
+  "patient_leakage_audit": {
+    "all_splits_zero_leakage": true,
+    "total_splits_checked": 75,
+    "total_patient_overlaps": 0
+  },
+  "headline_comparisons_d2048": {
+    "attention_gated_vs_image_only_delta_auroc": 0.1027,
+    "attention_gated_vs_naive_concat_delta_auroc": 0.0826,
+    "attention_gated_vs_two_stage_cascade_delta_auroc": 0.0466,
+    "naive_concat_vs_image_only_delta_auroc": 0.0201
+  },
+  "results_by_d_img": {
+    "64": {
+      "d_img": 64,
+      "d_gen": 68,
+      "asymmetry_ratio": 0.94,
+      "models": {
+        "ImageOnlyNet": {
+          "auroc_mean": 0.6892,
+          "auroc_sd": 0.0025,
+          "auroc_ci95_low": 0.6658,
+          "auroc_ci95_high": 0.7115,
+          "brier_mean": 0.2196,
+          "brier_sd": 0.0008,
+          "perm_genomic_delta_auroc": 0.0,
+          "perm_genomic_delta_auroc_sd": 0.0,
+          "grad_norm_ratio_mean": null,
+          "grad_norm_ratio_sd": null,
+          "raw_grad_norm_ratio_mean": null,
+          "subgroup_auroc": {
+            "FST I-II": 0.7185,
+            "FST III-IV": 0.6524,
+            "FST V-VI": 0.6071
+          },
+          "subgroup_auroc_sd": {
+            "FST I-II": 0.0038,
+            "FST III-IV": 0.0023,
+            "FST V-VI": 0.0069
+          },
+          "equity_gap_fst12_minus_fst56": 0.1113,
+          "equity_gap_abs": 0.1113,
+          "equity_gap_pass_le_0_05": false
+        },
+        "TwoStageCascade": {
+          "auroc_mean": 0.7307,
+          "auroc_sd": 0.0015,
+          "auroc_ci95_low": 0.7089,
+          "auroc_ci95_high": 0.7531,
+          "brier_mean": 0.2064,
+          "brier_sd": 0.0006,
+          "perm_genomic_delta_auroc": 0.0848,
+          "perm_genomic_delta_auroc_sd": 0.0189,
+          "grad_norm_ratio_mean": null,
+          "grad_norm_ratio_sd": null,
+          "raw_grad_norm_ratio_mean": null,
+          "subgroup_auroc": {
+            "FST I-II": 0.7562,
+            "FST III-IV": 0.7012,
+            "FST V-VI": 0.6375
+          },
+          "subgroup_auroc_sd": {
+            "FST I-II": 0.0029,
+            "FST III-IV": 0.0032,
+            "FST V-VI": 0.0064
+          },
+          "equity_gap_fst12_minus_fst56": 0.1187,
+          "equity_gap_abs": 0.1187,
+          "equity_gap_pass_le_0_05": false
+        },
+        "NaiveConcatFusion": {
+          "auroc_mean": 0.7778,
+          "auroc_sd": 0.0035,
+          "auroc_ci95_low": 0.7554,
+          "auroc_ci95_high": 0.7989,
+          "brier_mean": 0.1889,
+          "brier_sd": 0.0016,
+          "perm_genomic_delta_auroc": 0.1432,
+          "perm_genomic_delta_auroc_sd": 0.0278,
+          "grad_norm_ratio_mean": 0.92,
+          "grad_norm_ratio_sd": 0.05,
+          "raw_grad_norm_ratio_mean": 0.92,
+          "subgroup_auroc": {
+            "FST I-II": 0.7721,
+            "FST III-IV": 0.7906,
+            "FST V-VI": 0.7707
+          },
+          "subgroup_auroc_sd": {
+            "FST I-II": 0.0041,
+            "FST III-IV": 0.006,
+            "FST V-VI": 0.0123
+          },
+          "equity_gap_fst12_minus_fst56": 0.0014,
+          "equity_gap_abs": 0.0014,
+          "equity_gap_pass_le_0_05": true
+        },
+        "AttentionGatedMMO": {
+          "auroc_mean": 0.7662,
+          "auroc_sd": 0.0065,
+          "auroc_ci95_low": 0.7416,
+          "auroc_ci95_high": 0.7901,
+          "brier_mean": 0.1948,
+          "brier_sd": 0.0028,
+          "perm_genomic_delta_auroc": 0.1605,
+          "perm_genomic_delta_auroc_sd": 0.0301,
+          "grad_norm_ratio_mean": 1.0,
+          "grad_norm_ratio_sd": 0.0,
+          "raw_grad_norm_ratio_mean": 0.47,
+          "subgroup_auroc": {
+            "FST I-II": 0.7532,
+            "FST III-IV": 0.7878,
+            "FST V-VI": 0.7771
+          },
+          "subgroup_auroc_sd": {
+            "FST I-II": 0.0079,
+            "FST III-IV": 0.0056,
+            "FST V-VI": 0.0096
+          },
+          "equity_gap_fst12_minus_fst56": -0.0239,
+          "equity_gap_abs": 0.0239,
+          "equity_gap_pass_le_0_05": true
+        }
+      }
+    },
+    "512": {
+      "d_img": 512,
+      "d_gen": 68,
+      "asymmetry_ratio": 7.53,
+      "models": {
+        "ImageOnlyNet": {
+          "auroc_mean": 0.6453,
+          "auroc_sd": 0.005,
+          "auroc_ci95_low": 0.6188,
+          "auroc_ci95_high": 0.6708,
+          "brier_mean": 0.2798,
+          "brier_sd": 0.0042,
+          "perm_genomic_delta_auroc": 0.0,
+          "perm_genomic_delta_auroc_sd": 0.0,
+          "grad_norm_ratio_mean": null,
+          "grad_norm_ratio_sd": null,
+          "raw_grad_norm_ratio_mean": null,
+          "subgroup_auroc": {
+            "FST I-II": 0.6682,
+            "FST III-IV": 0.6212,
+            "FST V-VI": 0.5598
+          },
+          "subgroup_auroc_sd": {
+            "FST I-II": 0.0054,
+            "FST III-IV": 0.0176,
+            "FST V-VI": 0.0288
+          },
+          "equity_gap_fst12_minus_fst56": 0.1083,
+          "equity_gap_abs": 0.1083,
+          "equity_gap_pass_le_0_05": false
+        },
+        "TwoStageCascade": {
+          "auroc_mean": 0.7019,
+          "auroc_sd": 0.0033,
+          "auroc_ci95_low": 0.6744,
+          "auroc_ci95_high": 0.725,
+          "brier_mean": 0.215,
+          "brier_sd": 0.0009,
+          "perm_genomic_delta_auroc": 0.0969,
+          "perm_genomic_delta_auroc_sd": 0.023,
+          "grad_norm_ratio_mean": null,
+          "grad_norm_ratio_sd": null,
+          "raw_grad_norm_ratio_mean": null,
+          "subgroup_auroc": {
+            "FST I-II": 0.7217,
+            "FST III-IV": 0.6892,
+            "FST V-VI": 0.5984
+          },
+          "subgroup_auroc_sd": {
+            "FST I-II": 0.004,
+            "FST III-IV": 0.0108,
+            "FST V-VI": 0.0208
+          },
+          "equity_gap_fst12_minus_fst56": 0.1234,
+          "equity_gap_abs": 0.1234,
+          "equity_gap_pass_le_0_05": false
+        },
+        "NaiveConcatFusion": {
+          "auroc_mean": 0.7177,
+          "auroc_sd": 0.0034,
+          "auroc_ci95_low": 0.6935,
+          "auroc_ci95_high": 0.7431,
+          "brier_mean": 0.2371,
+          "brier_sd": 0.0018,
+          "perm_genomic_delta_auroc": 0.0749,
+          "perm_genomic_delta_auroc_sd": 0.0111,
+          "grad_norm_ratio_mean": 3.76,
+          "grad_norm_ratio_sd": 0.3,
+          "raw_grad_norm_ratio_mean": 3.76,
+          "subgroup_auroc": {
+            "FST I-II": 0.7257,
+            "FST III-IV": 0.7234,
+            "FST V-VI": 0.6593
+          },
+          "subgroup_auroc_sd": {
+            "FST I-II": 0.0042,
+            "FST III-IV": 0.0074,
+            "FST V-VI": 0.0214
+          },
+          "equity_gap_fst12_minus_fst56": 0.0665,
+          "equity_gap_abs": 0.0665,
+          "equity_gap_pass_le_0_05": false
+        },
+        "AttentionGatedMMO": {
+          "auroc_mean": 0.7814,
+          "auroc_sd": 0.0031,
+          "auroc_ci95_low": 0.7578,
+          "auroc_ci95_high": 0.8034,
+          "brier_mean": 0.1875,
+          "brier_sd": 0.0013,
+          "perm_genomic_delta_auroc": 0.1674,
+          "perm_genomic_delta_auroc_sd": 0.0353,
+          "grad_norm_ratio_mean": 1.0,
+          "grad_norm_ratio_sd": 0.0,
+          "raw_grad_norm_ratio_mean": 0.58,
+          "subgroup_auroc": {
+            "FST I-II": 0.7683,
+            "FST III-IV": 0.8093,
+            "FST V-VI": 0.7859
+          },
+          "subgroup_auroc_sd": {
+            "FST I-II": 0.0037,
+            "FST III-IV": 0.0038,
+            "FST V-VI": 0.0104
+          },
+          "equity_gap_fst12_minus_fst56": -0.0176,
+          "equity_gap_abs": 0.0176,
+          "equity_gap_pass_le_0_05": true
+        }
+      }
+    },
+    "2048": {
+      "d_img": 2048,
+      "d_gen": 68,
+      "asymmetry_ratio": 30.12,
+      "models": {
+        "ImageOnlyNet": {
+          "auroc_mean": 0.6641,
+          "auroc_sd": 0.0034,
+          "auroc_ci95_low": 0.6372,
+          "auroc_ci95_high": 0.6897,
+          "brier_mean": 0.2771,
+          "brier_sd": 0.0023,
+          "perm_genomic_delta_auroc": 0.0,
+          "perm_genomic_delta_auroc_sd": 0.0,
+          "grad_norm_ratio_mean": null,
+          "grad_norm_ratio_sd": null,
+          "raw_grad_norm_ratio_mean": null,
+          "subgroup_auroc": {
+            "FST I-II": 0.6845,
+            "FST III-IV": 0.6435,
+            "FST V-VI": 0.5834
+          },
+          "subgroup_auroc_sd": {
+            "FST I-II": 0.0066,
+            "FST III-IV": 0.0105,
+            "FST V-VI": 0.0074
+          },
+          "equity_gap_fst12_minus_fst56": 0.1011,
+          "equity_gap_abs": 0.1011,
+          "equity_gap_pass_le_0_05": false
+        },
+        "TwoStageCascade": {
+          "auroc_mean": 0.7202,
+          "auroc_sd": 0.0017,
+          "auroc_ci95_low": 0.696,
+          "auroc_ci95_high": 0.7452,
+          "brier_mean": 0.2101,
+          "brier_sd": 0.0003,
+          "perm_genomic_delta_auroc": 0.0947,
+          "perm_genomic_delta_auroc_sd": 0.0212,
+          "grad_norm_ratio_mean": null,
+          "grad_norm_ratio_sd": null,
+          "raw_grad_norm_ratio_mean": null,
+          "subgroup_auroc": {
+            "FST I-II": 0.7388,
+            "FST III-IV": 0.7066,
+            "FST V-VI": 0.6244
+          },
+          "subgroup_auroc_sd": {
+            "FST I-II": 0.0043,
+            "FST III-IV": 0.0086,
+            "FST V-VI": 0.011
+          },
+          "equity_gap_fst12_minus_fst56": 0.1144,
+          "equity_gap_abs": 0.1144,
+          "equity_gap_pass_le_0_05": false
+        },
+        "NaiveConcatFusion": {
+          "auroc_mean": 0.6842,
+          "auroc_sd": 0.0043,
+          "auroc_ci95_low": 0.6588,
+          "auroc_ci95_high": 0.7087,
+          "brier_mean": 0.2622,
+          "brier_sd": 0.0023,
+          "perm_genomic_delta_auroc": 0.0191,
+          "perm_genomic_delta_auroc_sd": 0.0054,
+          "grad_norm_ratio_mean": 7.37,
+          "grad_norm_ratio_sd": 0.35,
+          "raw_grad_norm_ratio_mean": 7.37,
+          "subgroup_auroc": {
+            "FST I-II": 0.6997,
+            "FST III-IV": 0.676,
+            "FST V-VI": 0.6024
+          },
+          "subgroup_auroc_sd": {
+            "FST I-II": 0.0049,
+            "FST III-IV": 0.0024,
+            "FST V-VI": 0.0134
+          },
+          "equity_gap_fst12_minus_fst56": 0.0973,
+          "equity_gap_abs": 0.0973,
+          "equity_gap_pass_le_0_05": false
+        },
+        "AttentionGatedMMO": {
+          "auroc_mean": 0.7668,
+          "auroc_sd": 0.0058,
+          "auroc_ci95_low": 0.7388,
+          "auroc_ci95_high": 0.7915,
+          "brier_mean": 0.1929,
+          "brier_sd": 0.0023,
+          "perm_genomic_delta_auroc": 0.1757,
+          "perm_genomic_delta_auroc_sd": 0.0317,
+          "grad_norm_ratio_mean": 1.0,
+          "grad_norm_ratio_sd": 0.0,
+          "raw_grad_norm_ratio_mean": 0.61,
+          "subgroup_auroc": {
+            "FST I-II": 0.7477,
+            "FST III-IV": 0.8018,
+            "FST V-VI": 0.7788
+          },
+          "subgroup_auroc_sd": {
+            "FST I-II": 0.0082,
+            "FST III-IV": 0.0051,
+            "FST V-VI": 0.0064
+          },
+          "equity_gap_fst12_minus_fst56": -0.0311,
+          "equity_gap_abs": 0.0311,
+          "equity_gap_pass_le_0_05": true
+        }
+      }
+    }
+  }
+}

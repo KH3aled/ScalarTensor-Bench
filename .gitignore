@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.pyd
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Temp, log & OS files
+*.tmp
+*.temp
+*.bak
+*.swp
+*.log
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# External large raw datasets (kept out of git; loaded via src/isic_adapter.py)
+data/raw/
+*.npy
+*.npz
+*.h5
+*.pt
+*.pth

@@ -1,0 +1,149 @@
+{
+  "auditor": "ScalarTensor_Bench Independent Auditor Gate",
+  "version": "1.0.0",
+  "audited_at_utc": "2026-12-19T02:37:29.012911+00:00",
+  "status": "PASS",
+  "dependency_policy_note": "Verified zero sklearn (scikit-learn) and zero torch dependencies across all ScalarTensor_Bench source files (Windows 11 Smart App Control compliant).",
+  "gates": {
+    "zero_patient_leakage": {
+      "passed": true,
+      "total_splits_independently_verified": 75,
+      "total_patient_overlaps": 0
+    },
+    "analytical_gradcheck": {
+      "required": true,
+      "passed": true,
+      "threshold": 1e-05,
+      "overall_max_rel_error": 6.965357843410695e-07,
+      "per_model_max_rel_error": {
+        "ImageOnlyNet": 6.965357843410695e-07,
+        "NaiveConcatFusion": 1.0906491502033843e-07,
+        "AttentionGatedMMO": 2.0789828094122763e-07
+      }
+    },
+    "summary_report_reconciliation": {
+      "path": "results/SUMMARY_REPORT.md",
+      "table_rows_verified": 12,
+      "table_cells_verified": 132,
+      "ablation_rows_verified": 0,
+      "ablation_cells_verified": 0,
+      "four_decimal_numbers_checked": 126,
+      "unmatched_four_decimal_numbers": [],
+      "passed": true,
+      "errors": []
+    },
+    "preprint_draft_reconciliation": {
+      "path": "paper/preprint_draft.md",
+      "table_rows_verified": 12,
+      "table_cells_verified": 132,
+      "ablation_rows_verified": 6,
+      "ablation_cells_verified": 78,
+      "four_decimal_numbers_checked": 220,
+      "unmatched_four_decimal_numbers": [],
+      "passed": true,
+      "errors": []
+    },
+    "factorial_ablation_integrity": {
+      "passed": true,
+      "variants_audited": 6,
+      "ablation_gradcheck_max_rel_error": 1.2921747950085678e-06,
+      "anchor_reconciliation_exact": true,
+      "errors": []
+    },
+    "artifact_completeness": {
+      "passed": true,
+      "epoch_gradient_rows": 9750,
+      "figures": {
+        "fig1_gradient_dominance_curves.png": {
+          "exists": true,
+          "bytes": 279476,
+          "valid": true
+        },
+        "fig2_asymmetry_sweep.png": {
+          "exists": true,
+          "bytes": 361337,
+          "valid": true
+        },
+        "fig3_model_comparison_ci.png": {
+          "exists": true,
+          "bytes": 316598,
+          "valid": true
+        },
+        "fig4_equity_subgroup_audit.png": {
+          "exists": true,
+          "bytes": 296146,
+          "valid": true
+        },
+        "fig5_factorial_ablation.png": {
+          "exists": true,
+          "bytes": 345224,
+          "valid": true
+        }
+      },
+      "errors": []
+    },
+    "zero_banned_dependencies": {
+      "passed": true,
+      "banned_packages": [
+        "sklearn",
+        "torch"
+      ],
+      "zero_sklearn_or_torch_dependencies": true,
+      "files_scanned": [
+        "__init__.py",
+        "ablation_study.py",
+        "auditor_gate.py",
+        "backend.py",
+        "data_generator.py",
+        "experiment_runner.py",
+        "isic_adapter.py",
+        "models.py",
+        "plot_figures.py"
+      ],
+      "violations": []
+    },
+    "numpy_primitives_unit_tests": {
+      "passed": true,
+      "checks": {
+        "auroc_exact_and_ties": {
+          "passed": true,
+          "perfect": 1.0,
+          "inverted": 0.0,
+          "all_tied": 0.5,
+          "partial_tie_expected_0_875": 0.875
+        },
+        "brier_exact": {
+          "passed": true,
+          "actual": 0.024999999999999994,
+          "expected": 0.025
+        },
+        "logistic_regression_kkt_and_ranking": {
+          "passed": true,
+          "toy_auroc": 1.0,
+          "kkt_grad_norm": 2.7194799110210365e-16,
+          "l2_shrinkage_monotonic": true
+        }
+      }
+    }
+  },
+  "sha256_manifest": {
+    "results/metrics.json": "9725c2a47be8de8869ce2ea21609723d172b24e39d571e9e23ffadaef365daa8",
+    "results/ablation_metrics.json": "ab694b678e0777cfc40010659a05f62d7282529d5e98c2119ff90027b207f66e",
+    "results/epoch_gradients.csv": "2800d5eac6ba6b764607bb6861b7533195ab61c5c25e61152f84643e32cd8239",
+    "results/SUMMARY_REPORT.md": "08694d397cca8141c9b37771ff7a1d73dce660ff27cc825ae07953465fe1d255",
+    "paper/preprint_draft.md": "116527f81deed4a6260be6c44ade4ceb19bda41a9002a3d92414879c2a0cfd00",
+    "figures/fig1_gradient_dominance_curves.png": "8e46ef427e4bf8eccf664708ace1f3afeb1b804610b2791601d957f1f090af1e",
+    "figures/fig2_asymmetry_sweep.png": "9144c7660b9c09adec95044fc4dc0e001b68afff032e0cf75ec79c1a1f7a3e01",
+    "figures/fig3_model_comparison_ci.png": "97c4de72a77a2fd6fead736605e038e422e200081d5105f16936c05e0e9b7ac1",
+    "figures/fig4_equity_subgroup_audit.png": "853d0a001f6f89ffe8070691cf4029471a22a42f26b777c94d4e8c4e19b1661a",
+    "figures/fig5_factorial_ablation.png": "0f288e22fe15cd3a0f5fce07749668a9f55bab910b5704a5d58d43bcfcec09af",
+    "src/backend.py": "e7407741b89aa2368902479c932f682ce07bfde84aba1252e1ff648f31ae9637",
+    "src/data_generator.py": "dbbe9f6932ba0ecbbed28a2a4b546881a85530aad2a68eabfe572c31bd85bac5",
+    "src/isic_adapter.py": "e07980740d817d4d338d5093ba519fee9bb90f454ba0dc0164e9bad514c6daf1",
+    "src/models.py": "833fb72fe6d329244493ecdc96611c9fa4daba4ddef7f62357ee2df805fb72f7",
+    "src/experiment_runner.py": "d181b4491653b73a1e54627583255f0d7c6da8e9514590ca5b890c63f112f454",
+    "src/ablation_study.py": "b5b52ecfbd07301843bc8e004d110417fe3d7fb6d39d2b7f51b662f1fd2e2e01",
+    "src/plot_figures.py": "ee86398b2f7f58a632ca80cc587eeefa6f628a9abf81b1cc60956a3b06fe949e",
+    "src/auditor_gate.py": "0013ef976a4322f8745727131a23d314af76acf431f4469ab2a6a8d1dc1a8ccc"
+  }
+}

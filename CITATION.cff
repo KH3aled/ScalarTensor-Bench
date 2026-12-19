@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "ScalarTensor_Bench: Reproducible Multimodal Benchmark for the Scalar-Tensor Barrier Hypothesis"
+message: "If you use this benchmark, code, or audit protocol in your research, please cite it as below."
+type: software
+authors:
+  - family-names: "Alazab"
+    given-names: "Khaled"
+    orcid: "https://orcid.org/0009-0009-1978-7644"
+version: "1.0.0"
+date-released: "2026-12-19"
+license: MIT
+repository-code: "https://github.com/KH3aled/ScalarTensor-Bench"
+url: "https://github.com/KH3aled/ScalarTensor-Bench"
+doi: "10.5281/zenodo.PENDING"
+keywords:
+  - multimodal-ai
+  - dermatology
+  - polygenic-risk-score
+  - gradient-dominance
+  - balanced-gradient-scaling
+  - multimodal-orthogonalisation
+  - health-equity
+  - reproducible-benchmark
