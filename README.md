@@ -1,7 +1,7 @@
 # ScalarTensor_Bench
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.PENDING.svg)](https://doi.org/10.5281/zenodo.PENDING)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25403387.svg)](https://doi.org/10.5281/zenodo.25403387)
 [![Python 3.12](https://img.shields.io/badge/Python-3.12-blue.svg)](https://www.python.org/)
 [![Reproducibility: Auditor Gate](https://img.shields.io/badge/Auditor%20Gate-PASS%20(8%2F8%20Gates)-009E73.svg)](results/AUDIT_RECEIPT.json)
 
@@ -122,4 +122,4 @@ ScalarTensor_Bench/
 
 See [`CITATION.cff`](CITATION.cff) or cite:
 
-> Alazab, K. (2026). *ScalarTensor_Bench: A Reproducible Synthetic Proof-of-Concept Benchmark for the Scalar-Tensor Barrier Hypothesis in Multimodal Dermatology AI* (Version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.PENDING
+> Alazab, K. (2026). *ScalarTensor_Bench: A Reproducible Synthetic Proof-of-Concept Benchmark for the Scalar-Tensor Barrier Hypothesis in Multimodal Dermatology AI* (Version 1.0.0). Zenodo. https://doi.org/10.5281/zenodo.25403387

@@ -612,9 +612,9 @@ def render_preprint_draft(metrics: dict[str, Any], out_path: Path) -> None:
     lines: list[str] = [
         "# Overcoming the Scalar-Tensor Barrier in Multimodal Dermatology AI: Gradient Dominance, Multimodal Orthogonalisation, and Skin-Tone Equity Under Double-Exclusion Shift",
         "",
-        "**Author:** Khaled Alazab  ",
+        "**Author:** Khaled Alazab (ORCID: `https://orcid.org/0009-0009-1978-7644`)  ",
         "**Affiliation:** Independent Clinical AI Researcher (MSc Artificial Intelligence in Healthcare)  ",
-        "**Artifact Repository:** `ScalarTensor_Bench` (v1.0.0, MIT License; Zenodo DOI: `10.5281/zenodo.PENDING`)  ",
+        "**Artifact Repository:** `ScalarTensor_Bench` ([https://github.com/KH3aled/ScalarTensor-Bench](https://github.com/KH3aled/ScalarTensor-Bench), v1.0.0, MIT License; Zenodo DOI: `10.5281/zenodo.25403387`)  ",
         "",
         "## Abstract",
         "",

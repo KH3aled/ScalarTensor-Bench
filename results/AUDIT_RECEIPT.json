@@ -1,7 +1,7 @@
 {
   "auditor": "ScalarTensor_Bench Independent Auditor Gate",
   "version": "1.0.0",
-  "audited_at_utc": "2026-12-19T02:37:29.012911+00:00",
+  "audited_at_utc": "2026-12-19T02:59:06.830138+00:00",
   "status": "PASS",
   "dependency_policy_note": "Verified zero sklearn (scikit-learn) and zero torch dependencies across all ScalarTensor_Bench source files (Windows 11 Smart App Control compliant).",
   "gates": {
@@ -131,7 +131,7 @@
     "results/ablation_metrics.json": "ab694b678e0777cfc40010659a05f62d7282529d5e98c2119ff90027b207f66e",
     "results/epoch_gradients.csv": "2800d5eac6ba6b764607bb6861b7533195ab61c5c25e61152f84643e32cd8239",
     "results/SUMMARY_REPORT.md": "08694d397cca8141c9b37771ff7a1d73dce660ff27cc825ae07953465fe1d255",
-    "paper/preprint_draft.md": "116527f81deed4a6260be6c44ade4ceb19bda41a9002a3d92414879c2a0cfd00",
+    "paper/preprint_draft.md": "9faea9e46f5e395fd0e792882e8e31f6f1ce6be9714cb66e6f9f1aca8119a164",
     "figures/fig1_gradient_dominance_curves.png": "8e46ef427e4bf8eccf664708ace1f3afeb1b804610b2791601d957f1f090af1e",
     "figures/fig2_asymmetry_sweep.png": "9144c7660b9c09adec95044fc4dc0e001b68afff032e0cf75ec79c1a1f7a3e01",
     "figures/fig3_model_comparison_ci.png": "97c4de72a77a2fd6fead736605e038e422e200081d5105f16936c05e0e9b7ac1",
@@ -141,9 +141,9 @@
     "src/data_generator.py": "dbbe9f6932ba0ecbbed28a2a4b546881a85530aad2a68eabfe572c31bd85bac5",
     "src/isic_adapter.py": "e07980740d817d4d338d5093ba519fee9bb90f454ba0dc0164e9bad514c6daf1",
     "src/models.py": "833fb72fe6d329244493ecdc96611c9fa4daba4ddef7f62357ee2df805fb72f7",
-    "src/experiment_runner.py": "d181b4491653b73a1e54627583255f0d7c6da8e9514590ca5b890c63f112f454",
-    "src/ablation_study.py": "b5b52ecfbd07301843bc8e004d110417fe3d7fb6d39d2b7f51b662f1fd2e2e01",
+    "src/experiment_runner.py": "3b153321c5028d9204faa2b08944608d162679cf2dcbb7be7df6ac33ebdadeaa",
+    "src/ablation_study.py": "83797962bf42c0c33bc030c5aece6d373d489f2d95c260634ecd9a3cf6503311",
     "src/plot_figures.py": "ee86398b2f7f58a632ca80cc587eeefa6f628a9abf81b1cc60956a3b06fe949e",
-    "src/auditor_gate.py": "0013ef976a4322f8745727131a23d314af76acf431f4469ab2a6a8d1dc1a8ccc"
+    "src/auditor_gate.py": "e28cb6f7a8115f01c8131cba70ab52ccbdb5f739d1069e0e6f19b59120b43eb4"
   }
 }

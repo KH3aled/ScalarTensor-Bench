@@ -640,7 +640,7 @@ def render_updated_preprint_with_ablation(
         "**Author:** Khaled Alazab (ORCID: `https://orcid.org/0009-0009-1978-7644`)  ",
         "**Study Type:** Synthetic Proof-of-Concept Computational Benchmark (Pre-Clinical Validation Blueprint)  ",
         "**Affiliation:** Independent Clinical AI Researcher (MSc Artificial Intelligence in Healthcare)  ",
-        "**Artifact Repository:** `ScalarTensor_Bench` ([https://github.com/KH3aled/ScalarTensor-Bench](https://github.com/KH3aled/ScalarTensor-Bench), v1.0.0, MIT License; Zenodo DOI: `[ZENODO_DOI]`)  ",
+        "**Artifact Repository:** `ScalarTensor_Bench` ([https://github.com/KH3aled/ScalarTensor-Bench](https://github.com/KH3aled/ScalarTensor-Bench), v1.0.0, MIT License; Zenodo DOI: `10.5281/zenodo.25403387`)  ",
         "",
         "## Abstract",
         "",

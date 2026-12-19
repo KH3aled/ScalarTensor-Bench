@@ -184,7 +184,7 @@ def _audit_markdown_document(
             errors.append(f"Missing expected factorial ablation table rows: {missing_ab}")
 
     # 2. Verify EVERY 4-decimal float appearing anywhere in the document exists verbatim in metrics.json (+ ablation_metrics.json)
-    #    (exclude DOI prefixes such as 10.5281/zenodo.PENDING which are identifiers, not metrics)
+    #    (exclude DOI prefixes such as 10.5281/zenodo.25403387 which are identifiers, not metrics)
     valid_4dec: set[str] = set()
     _collect_metrics_formatted_4dec(metrics, valid_4dec)
     if ablation is not None:
