@@ -6,8 +6,8 @@ authors:
   - family-names: "Alazab"
     given-names: "Khaled"
     orcid: "https://orcid.org/0009-0009-1978-7644"
-version: "1.0.0"
-date-released: "2026-12-19"
+version: "1.1.0"
+date-released: "2026-12-30"
 license: MIT
 repository-code: "https://github.com/KH3aled/ScalarTensor-Bench"
 url: "https://github.com/KH3aled/ScalarTensor-Bench"
