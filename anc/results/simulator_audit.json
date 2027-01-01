@@ -1,0 +1,42 @@
+{
+ "lesions_per_patient": {
+  "2": 216,
+  "3": 186,
+  "4": 238
+ },
+ "FST I-II": {
+  "patients": 403,
+  "lesions": 1217,
+  "malignant": 514,
+  "prevalence": 0.4224,
+  "var_image_main": 2.38,
+  "var_genomic_main": 1.37,
+  "var_interaction": 0.48,
+  "genomic_to_image_var": 0.58
+ },
+ "FST III-IV": {
+  "patients": 158,
+  "lesions": 481,
+  "malignant": 192,
+  "prevalence": 0.3992,
+  "var_image_main": 1.72,
+  "var_genomic_main": 2.13,
+  "var_interaction": 0.48,
+  "genomic_to_image_var": 1.24
+ },
+ "FST V-VI": {
+  "patients": 79,
+  "lesions": 244,
+  "malignant": 120,
+  "prevalence": 0.4918,
+  "var_image_main": 0.87,
+  "var_genomic_main": 4.76,
+  "var_interaction": 0.5,
+  "genomic_to_image_var": 5.47
+ },
+ "prevalence_20_cohorts": [
+  0.403,
+  0.421,
+  0.439
+ ]
+}

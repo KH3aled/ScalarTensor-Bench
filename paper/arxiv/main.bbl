@@ -1,0 +1,159 @@
+\begin{thebibliography}{18}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Alazab(2026)]{alazab2026v1}
+Khaled Alazab.
+\newblock {ScalarTensor-Bench}: Reproducible multimodal benchmark for the
+  scalar-tensor barrier hypothesis.
+\newblock Zenodo, version 1.0.0, 2026.
+\newblock \doi{10.5281/zenodo.25403387}.
+
+\bibitem[Benitez-Aurioles et~al.(2026)Benitez-Aurioles, Joules, Brusini, Peek,
+  and Sperrin]{benitez2026}
+Jose Benitez-Aurioles, Alice Joules, Irene Brusini, Niels Peek, and Matthew
+  Sperrin.
+\newblock Understanding algorithmic fairness for clinical prediction in terms
+  of subgroup net benefit and health equity.
+\newblock \emph{Epidemiology}, 37\penalty0 (3):\penalty0 386--396, 2026.
+\newblock \doi{10.1097/EDE.0000000000001949}.
+
+\bibitem[Braman et~al.(2021)Braman, Gordon, Goossens, Willis, Stumpe, and
+  Venkataraman]{braman2021}
+Nathaniel Braman, Jacob W.~H. Gordon, Emery~T. Goossens, Caleb Willis,
+  Martin~C. Stumpe, and Jagadish Venkataraman.
+\newblock Deep orthogonal fusion: Multimodal prognostic biomarker discovery
+  integrating radiology, pathology, genomic, and clinical data.
+\newblock In \emph{Medical Image Computing and Computer Assisted Intervention
+  -- MICCAI 2021}, volume 12905 of \emph{Lecture Notes in Computer Science},
+  pages 667--677, 2021.
+\newblock \doi{10.1007/978-3-030-87240-3_64}.
+
+\bibitem[Chen et~al.(2022)Chen, Lu, Wang, Williamson, Rodig, Lindeman, and
+  Mahmood]{chen2022pathomic}
+Richard~J. Chen, Ming~Y. Lu, Jingwen Wang, Drew F.~K. Williamson, Scott~J.
+  Rodig, Neal~I. Lindeman, and Faisal Mahmood.
+\newblock Pathomic fusion: An integrated framework for fusing histopathology
+  and genomic features for cancer diagnosis and prognosis.
+\newblock \emph{IEEE Transactions on Medical Imaging}, 41\penalty0
+  (4):\penalty0 757--770, 2022.
+\newblock \doi{10.1109/TMI.2020.3021387}.
+
+\bibitem[Chen et~al.(2018)Chen, Badrinarayanan, Lee, and
+  Rabinovich]{chen2018gradnorm}
+Zhao Chen, Vijay Badrinarayanan, Chen-Yu Lee, and Andrew Rabinovich.
+\newblock {GradNorm}: Gradient normalization for adaptive loss balancing in
+  deep multitask networks.
+\newblock In \emph{Proceedings of the 35th International Conference on Machine
+  Learning}, volume~80 of \emph{PMLR}, pages 794--803, 2018.
+\newblock arXiv:1711.02257.
+
+\bibitem[Daneshjou et~al.(2022)Daneshjou, Vodrahalli, Novoa, Jenkins, Liang,
+  Rotemberg, Ko, Swetter, Bailey, Gevaert, Mukherjee, Phung, Yekrang, Fong,
+  Sahasrabudhe, Allerup, Okata-Karigane, Zou, and Chiou]{daneshjou2022}
+Roxana Daneshjou, Kailas Vodrahalli, Roberto~A. Novoa, Melissa Jenkins, Weixin
+  Liang, Veronica Rotemberg, Justin Ko, Susan~M. Swetter, Elizabeth~E. Bailey,
+  Olivier Gevaert, Pritam Mukherjee, Michelle Phung, Kiana Yekrang, Bradley
+  Fong, Rachna Sahasrabudhe, Johan A.~C. Allerup, Utako Okata-Karigane, James
+  Zou, and Albert~S. Chiou.
+\newblock Disparities in dermatology {AI} performance on a diverse, curated
+  clinical image set.
+\newblock \emph{Science Advances}, 8\penalty0 (32):\penalty0 eabq6147, 2022.
+\newblock \doi{10.1126/sciadv.abq6147}.
+
+\bibitem[Fan et~al.(2023)Fan, Xu, Wang, Wang, and Guo]{fan2023}
+Yunfeng Fan, Wenchao Xu, Haozhao Wang, Junxiao Wang, and Song Guo.
+\newblock {PMR}: Prototypical modal rebalance for multimodal learning.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, pages 20029--20038, 2023.
+\newblock \doi{10.1109/CVPR52729.2023.01918}.
+
+\bibitem[Groh et~al.(2024)Groh, Badri, Daneshjou, Koochek, Harris, Soenksen,
+  Doraiswamy, and Picard]{groh2024}
+Matthew Groh, Omar Badri, Roxana Daneshjou, Arash Koochek, Caleb Harris,
+  Luis~R. Soenksen, P.~Murali Doraiswamy, and Rosalind Picard.
+\newblock Deep learning-aided decision support for diagnosis of skin disease
+  across skin tones.
+\newblock \emph{Nature Medicine}, 30\penalty0 (2):\penalty0 573--583, 2024.
+\newblock \doi{10.1038/s41591-023-02728-3}.
+
+\bibitem[Huang et~al.(2022)Huang, Lin, Zhou, Yang, and Huang]{huang2022}
+Yu~Huang, Junyang Lin, Chang Zhou, Hongxia Yang, and Longbo Huang.
+\newblock Modality competition: What makes joint training of multi-modal
+  network fail in deep learning? ({P}rovably).
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162 of \emph{PMLR}, pages 9226--9259, 2022.
+\newblock arXiv:2203.12221.
+
+\bibitem[Loshchilov and Hutter(2019)]{loshchilov2019}
+Ilya Loshchilov and Frank Hutter.
+\newblock Decoupled weight decay regularization.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2019.
+\newblock arXiv:1711.05101.
+
+\bibitem[Martin et~al.(2019)Martin, Kanai, Kamatani, Okada, Neale, and
+  Daly]{martin2019}
+Alicia~R. Martin, Masahiro Kanai, Yoichiro Kamatani, Yukinori Okada,
+  Benjamin~M. Neale, and Mark~J. Daly.
+\newblock Clinical use of current polygenic risk scores may exacerbate health
+  disparities.
+\newblock \emph{Nature Genetics}, 51\penalty0 (4):\penalty0 584--591, 2019.
+\newblock \doi{10.1038/s41588-019-0379-x}.
+
+\bibitem[Peng et~al.(2022)Peng, Wei, Deng, Wang, and Hu]{peng2022}
+Xiaokang Peng, Yake Wei, Andong Deng, Dong Wang, and Di~Hu.
+\newblock Balanced {Multimodal} learning via on-the-fly gradient modulation.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, pages 8228--8237, 2022.
+\newblock \doi{10.1109/CVPR52688.2022.00806}.
+
+\bibitem[Wang et~al.(2020)Wang, Tran, and Feiszli]{wang2020}
+Weiyao Wang, Du~Tran, and Matt Feiszli.
+\newblock What makes training multi-modal classification networks hard?
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision
+  and Pattern Recognition (CVPR)}, pages 12692--12702, 2020.
+\newblock \doi{10.1109/CVPR42600.2020.01271}.
+
+\bibitem[Wong et~al.(2023)Wong, Dite, Spaeth, Murphy, and Allman]{wong2023}
+Chi~Kuen Wong, Gillian~S. Dite, Erika Spaeth, Nicholas~M. Murphy, and Richard
+  Allman.
+\newblock Melanoma risk prediction based on a polygenic risk score and clinical
+  risk factors.
+\newblock \emph{Melanoma Research}, 33\penalty0 (4):\penalty0 293--299, 2023.
+\newblock \doi{10.1097/CMR.0000000000000896}.
+
+\bibitem[Wu et~al.(2022)Wu, Jastrz\k{e}bski, Cho, and Geras]{wu2022}
+Nan Wu, Stanis{\l}aw Jastrz\k{e}bski, Kyunghyun Cho, and Krzysztof~J. Geras.
+\newblock Characterizing and overcoming the greedy nature of learning in
+  multi-modal deep neural networks.
+\newblock In \emph{Proceedings of the 39th International Conference on Machine
+  Learning}, volume 162 of \emph{PMLR}, pages 24043--24055, 2022.
+
+\bibitem[Yang and Hu(2021)]{yang2021}
+Greg Yang and Edward~J. Hu.
+\newblock Tensor programs {IV}: Feature learning in infinite-width neural
+  networks.
+\newblock In \emph{Proceedings of the 38th International Conference on Machine
+  Learning}, volume 139 of \emph{PMLR}, pages 11727--11737, 2021.
+
+\bibitem[Yao and Mihalcea(2022)]{yao2022}
+Yiqun Yao and Rada Mihalcea.
+\newblock Modality-specific learning rates for effective multimodal additive
+  late-fusion.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2022}, pages 1824--1834, 2022.
+\newblock \doi{10.18653/v1/2022.findings-acl.143}.
+
+\bibitem[Yu et~al.(2020)Yu, Kumar, Gupta, Levine, Hausman, and Finn]{yu2020}
+Tianhe Yu, Saurabh Kumar, Abhishek Gupta, Sergey Levine, Karol Hausman, and
+  Chelsea Finn.
+\newblock Gradient surgery for multi-task learning.
+\newblock In \emph{Advances in Neural Information Processing Systems 33
+  (NeurIPS 2020)}, pages 5824--5836, 2020.
+\newblock arXiv:2001.06782.
+
+\end{thebibliography}

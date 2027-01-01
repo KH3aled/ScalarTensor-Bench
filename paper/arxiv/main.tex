@@ -1,0 +1,212 @@
+\pdfoutput=1
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,graphicx,xcolor,microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{doi}
+\hypersetup{colorlinks=true,allcolors=blue!50!black,pdftitle={Input Scaling, Not Gradient Balancing, Drives Recovery in a Synthetic Image-Genotype Fusion Benchmark},pdfauthor={Khaled Alazab}}
+\input{numbers}
+\makeatletter\let\rawinput\@@input\makeatother
+\setlength{\parskip}{3pt}
+\title{Input Scaling, Not Gradient Balancing, Drives Recovery in a Synthetic Image--Genotype Fusion Benchmark}
+\author{Khaled Alazab\\[2pt] \normalsize Independent researcher, Manchester, UK\\ \normalsize ORCID: \href{https://orcid.org/0009-0009-1978-7644}{0009-0009-1978-7644}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent When a high-dimensional image embedding is concatenated with a short genotype vector and trained end to end, the image branch can dominate optimisation and the genotype signal is lost. Version 1.0.0 of our open benchmark, ScalarTensor-Bench, attributed recovery from this failure to balancing the gradient norms of the two branches. That attribution was wrong. The ablation cell labelled ``GradScale only'' also rescaled the image input, raised image weight decay, reweighted skin-tone groups, trained for longer and widened the genotype branch. We separate these factors in a $2^4$ factorial experiment on 20 newly simulated cohorts, using a decision rule fixed before the runs. Scaling the image input by $\sqrt{D_\mathrm{gen}/D_\mathrm{img}}$ alone raises AUROC from \aurocXNaive{} to \aurocXNaivePS, a gain of \addXS. Gradient balancing alone gains \addXB, and once inputs are scaled it adds nothing. The ranking holds after tuning. Exactly equal gradient norms are therefore not sufficient for good fusion. For a linear first layer, input scaling is equivalent to a smaller initialisation and a learning rate $D_\mathrm{img}/D_\mathrm{gen}$ times lower for the image weights. Two further corrections follow. At the original settings, unscaled fusion performs below a logistic regression on genotype alone, a baseline missing from version 1.0.0. The reported closing of the skin-tone gap is largely written into the simulator, which gives darker-skin groups a stronger genotype signal, and group reweighting narrowed the gap mainly by lowering performance in the lighter-skin group. All data are synthetic and no clinical claim is made.
+\end{abstract}
+
+\section{Introduction}
+Joint training of several modalities often fails to use all of them. The best single-modality network can outperform its multimodal counterpart because modalities overfit and generalise at different rates \citep{wang2020}, and joint optimisation can greedily favour whichever modality converges faster \citep{wu2022}. Theory describes the same effect as competition, in which only a subset of modalities is learned \citep{huang2022}. Remedies include modulating the gradient of each modality during training \citep{peng2022}, prototypical rebalancing across modalities \citep{fan2023}, modality-specific learning rates \citep{yao2022}, and related work in multitask learning that normalises gradient magnitudes \citep{chen2018gradnorm} or removes conflicting gradient components \citep{yu2020}.
+
+Fusing skin-lesion images with inherited genetic risk is a natural place to expect the problem: a typical image embedding has about 2{,}000 dimensions, while a published melanoma polygenic score uses 68 variants \citep{wong2023}. The setting also carries two known equity risks. Dermatology models have performed worse on darker skin \citep{daneshjou2022}, and model assistance has widened the diagnostic gap between skin tones among primary-care physicians \citep{groh2024}. Polygenic scores derived mainly from European cohorts also transfer poorly to other ancestries \citep{martin2019}. We know of no public dermoscopy dataset with linked germline genotypes, so we study the optimisation question in simulation.
+
+This paper corrects our own earlier result. ScalarTensor-Bench v1.0.0 \citep{alazab2026v1} reported that ``GradScale only'' reached an AUROC of 0.7838 against 0.6842 for naive concatenation, and concluded that balanced gradient scaling was the primary driver of recovery. Code review after release showed that this cell changed six things at once (Table~\ref{tab:diff}). We make three contributions.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item We reproduce v1.0.0 exactly, then show with a factorial design on fresh cohorts that input scaling, not gradient balancing, carries the gain.
+\item We explain the effect as a branch-specific learning rate, and separate embedding dimension from input norm.
+\item We add the missing genotype-only and late-fusion baselines, and show which part of the reported equity result comes from the simulator.
+\end{enumerate}
+
+\section{The simulator}\label{sec:sim}
+All quantities below are design choices. None is calibrated to patient data. Only the number of variants, 68, is taken from a published score \citep{wong2023}; allele frequencies and effect sizes are drawn at random.
+
+\paragraph{Genotype.} Each of 640 patients is assigned a Fitzpatrick group $a\in\{\text{I--II},\text{III--IV},\text{V--VI}\}$ with probabilities $(0.64,0.22,0.14)$. Base allele frequencies are $p_j\sim U(0.08,0.45)$ for $j=1,\dots,68$. For loci 1--20 the frequency becomes $\min\{\max(0.72p_j+0.04,\,0.03),\,0.48\}$ in group III--IV and $\min\{\max(0.42p_j+0.03,\,0.02),\,0.48\}$ in group V--VI. Dosages are $\mathrm{Bin}(2,p_j)$, standardised across patients to give $g$. With $w^E\sim N(0,0.35^2)$ on loci 1--20 and $w^S\sim N(0,0.45^2)$ on loci 21--40, define
+\[
+G_E=\mathcal S\big[g_{1:20}^\top w^E\big],\qquad G_S=\mathcal S\big[g_{21:40}^\top w^S\big],\qquad
+G_X=\mathcal S\Big[\tanh\!\Big(\tfrac{1}{2.2}\textstyle\sum_{j=21}^{26} g_j\Big)\tanh\!\Big(\tfrac{1}{2.2}\sum_{j=27}^{32} g_j\Big)\Big],
+\]
+where $\mathcal S[\cdot]$ denotes standardisation to zero mean and unit variance. Inherited risk is $R=\mathcal S[0.45\,\pi_a G_E+\sigma_a G_S+0.55\,G_X]$ and the modulation term is $T=\tanh(0.95\,G_S+0.60\,G_X+0.25\,G_E)$, with $\pi=(1,0.78,0.48)$ and $\sigma=(0.90,1.05,1.35)$ across the three groups. Loci 41--68 have no effect on the outcome.
+
+\paragraph{Lesions and outcome.} Each patient has 2, 3 or 4 lesions with equal probability. A lesion has eight latent features $z=u+e$, with patient effect $u\sim N(0,0.35^2I)$ and lesion effect $e\sim N(0,0.93^2I)$. Let $P=\mathcal S[z_{1:4}^\top(0.85,-0.70,0.60,-0.55)]$ and $V=\mathcal S[z_{5:8}^\top(0.55,-0.50,0.45,0.40)]$, standardised across lesions. The label is Bernoulli with log-odds
+\begin{equation}\label{eq:logit}
+\eta=-0.45+1.35\,\rho_a P+0.75\,V+1.25\,\kappa_a R+0.95\,TV+0.45\,T|P|+\epsilon,\quad \epsilon\sim N(0,0.45^2),
+\end{equation}
+with $\rho=(1,0.80,0.40)$ and $\kappa=(1,1.15,1.45)$. The intercept was not tuned to a target prevalence. The v1.0.0 cohort (generator seed 42) has 1{,}942 lesions, a prevalence of 0.4253, and 216, 186 and 238 patients with 2, 3 and 4 lesions. Its groups contain 403, 158 and 79 patients (1{,}217, 481 and 244 lesions). A prevalence near 0.42 is far above that of any screening population.
+
+\paragraph{Image embedding.} In group III--IV the observed features are $\tilde z_{1:4}=0.80z_{1:4}+N(0,0.40^2)$. In group V--VI they are $\tilde z_{1:4}=0.38z_{1:4}+N(0,1.10^2)$ and $\tilde z_{5:8}=0.90z_{5:8}+N(0,0.35^2)$. Otherwise $\tilde z=z$. The embedding is
+\[
+x=0.65\sqrt{D_\mathrm{img}/8}\;\tilde z^\top Q+\delta_a t+0.65\,\nu^\top M+\xi,
+\]
+where $Q$ has eight orthonormal rows, $t\sim N(0,0.45^2I)$ is one shared tone shift with $\delta=(0,0.55,1.35)$, $\nu\sim N(0,I_{16})$, $M_{kl}\sim N(0,1/16)$ and $\xi\sim N(0,0.75^2I)$. Labels and genotypes are identical across $D_\mathrm{img}\in\{64,512,2048\}$ for a given generator seed.
+
+\paragraph{Scalar score.} v1.0.0 also used a noisy, European-weighted scalar score with reduced fidelity in groups III--IV and V--VI. The corrected experiments use the 68 dosages directly, so that all models receive the same genetic information.
+
+\section{Models and the confound}
+\paragraph{Backbone.} The fusion network computes $h_\mathrm{img}=\phi(xW_\mathrm{img}+b)$ and $h_\mathrm{gen}=\phi(gW_\mathrm{gen}+b')$ with 32 SiLU units each, then a logistic output on their concatenation. Weights start from $N(0,1/\text{fan-in})$ and biases from zero. Training uses stochastic gradient descent with momentum 0.9, batches of 128, binary cross-entropy and L2 weight decay, in double precision with analytical gradients. There is no early stopping.
+
+\paragraph{Factors.} Let $r=D_\mathrm{img}/D_\mathrm{gen}$, which is $30.12$ at $D_\mathrm{img}=2048$.
+\begin{description}\setlength{\itemsep}{1pt}
+\item[B, gradient balancing.] With branch gradient norms $n_\mathrm{img}$ and $n_\mathrm{gen}$ (weight decay included), each branch gradient is multiplied by $\sqrt{n_\mathrm{img}n_\mathrm{gen}}/n_\mathrm{branch}$, clipped to $[0.1,10]$. The applied norms are then equal by construction, so a ratio of 1.00 under B is not a finding.
+\item[S, input scaling.] The standardised image input is multiplied by $r^{-1/2}$.
+\item[D, image decay.] Weight decay on $W_\mathrm{img}$ is multiplied by $r^{1/2}$.
+\item[W, group weights.] Samples are weighted by inverse Fitzpatrick-group frequency in the training fold, capped at 2.6 and normalised to mean one.
+\end{description}
+Two mechanisms from v1.0.0 are also tested: a genotype-driven sigmoid gate $h_\mathrm{img}\odot\sigma(h_\mathrm{gen}W_g+b_g)$, inspired by gated fusion \citep{chen2022pathomic}, and an adaptation of the multimodal orthogonalisation (MMO) loss of \citet{braman2021} with weight 0.06, computed on batch hidden states with smoothed nuclear norms (omitting the original $\max(1,\|H_m\|_*)$ floor).
+
+\begin{table}[t]\centering\small
+\caption{What each v1.0.0 ablation cell actually changed. In the code, one flag controlled the first three rows. Only the first row was described in the ablation.}\label{tab:diff}
+\setlength{\tabcolsep}{5.2pt}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+Setting & Naive & Gate only & MMO only & ``GradScale only'' & Gate+MMO & Full\\\midrule
+Gradient balancing (B) & -- & -- & -- & yes & -- & yes\\
+Image input scaling (S) & -- & -- & -- & $1/5.49$ & -- & $1/5.49$\\
+Image decay multiplier (D) & 1 & 1 & 1 & 5.49 & 1 & 5.49\\
+Group weights (W) & -- & yes & yes & yes & yes & yes\\
+Learning rate & 0.014 & 0.014 & 0.014 & 0.016 & 0.014 & 0.016\\
+Base weight decay & 0.018 & 0.018 & 0.018 & 0.012 & 0.018 & 0.012\\
+Epochs & 30 & 35 & 35 & 40 & 35 & 40\\
+Genotype hidden units & 24 & 32 & 32 & 32 & 32 & 32\\
+Gate / MMO & -- / -- & yes / -- & -- / yes & -- / -- & yes / yes & yes / yes\\\bottomrule
+\end{tabular}\end{table}
+
+\section{Corrected experiment}
+\paragraph{Design.} The primary stage uses 20 new cohorts (generator seeds 1001--1020) at $D_\mathrm{img}=2048$. Each cohort receives one five-fold split in which all lesions of a patient stay together. Image and genotype inputs are standardised using the training fold only. We run all 16 combinations of B, S, D and W, six gate and MMO cells, and four baselines. Every network uses learning rate 0.014, weight decay 0.018 and 35 epochs, and shares splits, initial weights and batch order within a fold. For cohort seed $s$ and fold $f$ the network seed is $100s+f$.
+
+\paragraph{Baselines.} These are an image-only network, a genotype-only network, a genotype-only L2 logistic regression with its penalty chosen by three-fold patient-grouped cross-validation inside the training fold, and late fusion, a logistic regression on out-of-fold image and genotype logits.
+
+\paragraph{Metrics.} The primary metric is AUROC on pooled out-of-fold predictions. We also report the Brier score, AUROC within Fitzpatrick groups and their difference (I--II minus V--VI), and sensitivity by group at the single threshold that gives 80\% overall specificity. Reliance on a modality is the fall in AUROC when it is permuted in the test fold, averaged over five permutations. Genotype vectors are permuted between patients, not lesions. Group Brier scores and calibration are in the ancillary results.
+
+\paragraph{Statistics and decision rule.} The cohort is the unit of replication. Intervals are paired 95\% $t$-intervals over 20 cohorts, without adjustment for multiple comparisons. Before any corrected run we wrote down the following rule. Gradient balancing would count as the primary driver only if it (i) gave at least half of the full bundle's gain on its own, (ii) had a larger factorial main effect than each other factor, and (iii) cost more than any other factor when removed from the bundle. The claim would be refuted if removing B cost less than 0.01 AUROC or if another factor had a larger main effect. The rule was fixed after seeing the v1.0.0 results. It is a time-stamped internal protocol, not a public registration.
+
+\paragraph{Secondary stages.} We repeat the factorial on the v1.0.0 cohort (five split seeds, 42--46) under two training recipes. We compare embedding sizes on the 20 cohorts. We also tune learning rate and weight decay over 12 settings, selecting on cohorts 1001--1010 and testing on 1011--1020. Two exploratory stages were added after results were visible: one separates the two components of input scaling, and one extends the tuning grid. Code, analysis, and manuscript drafting used generative AI assistance under author supervision, with the key attribution cell independently re-executed on the author's local hardware (see Statements and Appendix~B).
+
+\section{Results}
+\subsection{Version 1.0.0 reproduces exactly, so the error is one of attribution}
+Rerunning the released code (commit \texttt{eaed027}) on Linux with NumPy 2.5.3 reproduced all 389 stored performance values at their reported precision; the original run used Windows with NumPy 2.5.5. The numbers are therefore stable. Their interpretation was not.
+
+\subsection{Input scaling carries the gain}
+\begin{figure}[t]\centering\includegraphics[width=.86\linewidth]{fig1_factorial}
+\caption{All 16 combinations of the four bundled factors. Every cell with input scaling exceeds every cell without it, and every cell with input scaling exceeds both reference baselines.}\label{fig:cells}\end{figure}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{fig2_attribution}
+\caption{Attribution of the bundle's gain, 20 cohorts. Left: each factor added alone. Centre: average effect over all settings of the other factors. Right: AUROC lost when the factor is removed from the full bundle; negative values mean that removal helped.}\label{fig:attr}\end{figure}
+Naive concatenation reached an AUROC of \aurocXNaive{} and the four-factor bundle \aurocXNaivePBPSPDPW, a gain of \bundle. Input scaling alone reached \aurocXNaivePS, more than the whole bundle (Figures~\ref{fig:cells} and~\ref{fig:attr}, Table~\ref{tab:main}). Its main effect was \mainXS, against \mainXB{} for gradient balancing. Removing input scaling from the bundle cost \looXS. Removing gradient balancing cost \looXB, which is no loss at all. Under the pre-specified rule the v1.0.0 claim is refuted.
+
+Gradient balancing is not inert. Added to the naive model it gained \addXB. The two interventions overlap: input scaling already brings the unmodified gradient-norm ratio from \rawratioXNaive{} to \rawratioXNaivePS, which leaves balancing little to correct. They are not interchangeable, however. Balancing forces a ratio of exactly one and still reaches only \aurocXNaivePB. A balanced gradient norm is therefore a poor proxy for balanced learning.
+
+Image decay behaved similarly to balancing: it helped alone, with a gain of \addXD, and was harmful once inputs were scaled. Group weights lowered AUROC on average.
+
+\subsection{At the original settings, unscaled fusion is worse than genotype alone}\label{sec:geno}
+Genotype-only logistic regression reached \aurocXGenomicsLR. The naive fusion model differed from it by \vsgenomicsLRXNaive: adding the image made prediction worse. The input-scaled model exceeded genotype alone by \vsgenomicsLRXNaivePS{} and late fusion by \vslateSNPXNaivePS, so it does use both sources. Permutation agrees. Input scaling raised reliance on genotype from \permgenpatientXNaive{} to \permgenpatientXNaivePS{} while reliance on the image stayed at \permimgXNaivePS{} (naive \permimgXNaive). The generating probability itself has an AUROC of \aurocXOracle, so considerable signal remains unlearned.
+
+The same pattern holds on the original v1.0.0 cohort. With the original training recipe, our B+S+D+W cell reproduces the published ``GradScale only'' result (AUROC \AfullRone, gap \AfullRonegap). Switching gradient balancing off in that cell leaves AUROC at \AnobRone. Switching input scaling off lowers it to \AnosRone.
+
+\subsection{Input scaling acts as a branch-specific learning rate}
+Write $c=r^{-1/2}$ and let the image input be $cx$. The first layer depends only on $W'=cW_\mathrm{img}$ and the unscaled bias $b$. Under momentum SGD with learning rate $\alpha$ and coupled L2 weight decay $\lambda$, a step on $W_\mathrm{img}$ changes $W'$ by $-\alpha c^2\,\partial L/\partial W' - \alpha\lambda W'$, which matches an unscaled-input update on $W'$ with learning rate $\alpha c^2=\alpha/r$ and coupled decay $\lambda_{W'}=r\lambda$ (leaving the bias learning rate $\alpha$ unchanged). By linearity the identity holds with momentum, provided gradient balancing (B) is off---enabling B breaks the exact invariance because B rescales using the unscaled parameter-gradient norms. Input scaling is therefore algebraically equivalent (under these momentum-SGD conditions) to leaving the input alone, multiplying the initial image weights by $c$, lowering the learning rate for the image weights by $c^2=1/30.12$, and scaling coupled decay on $W'$ by $r$ while keeping the bias step unscaled. The two implementations agreed to within $10^{-15}$ in predicted probability in a numerical check. By contrast, under an adaptive optimiser with decoupled weight decay such as AdamW \citep{loshchilov2019}, per-coordinate gradient normalisation removes the quadratic $c^2$ factor from the gradient step, so input scaling alters effective first-layer step size only linearly in $c$ via the pre-activation and initialisation scale---a behaviour linked to width-dependent parameterisation rules \citep{yang2021} and modality-specific learning rates \citep{yao2022}.
+
+An exploratory stage tested the two parts separately. The lower learning rate alone gave an AUROC of \EXSlronly, almost all of the effect; its difference from input scaling was \ElrVsS. The smaller initialisation alone gave \EXSinitonly, a gain over naive of \EinitVsNaive. The benefit is therefore mainly a learning-rate effect.
+
+This also shows why balancing falls short. Matching the two norms at their geometric mean divides the image step by the square root of their ratio, about three here, and multiplies the genotype step by the same amount. Input scaling divides the image step by 30.
+
+\subsection{Input norm, not dimension, produces the collapse}
+\begin{table}[t]\centering\small
+\caption{Embedding size and input norm, means over the same 20 cohorts. ``Ratio'' is the raw gradient-norm ratio. At $D_\mathrm{img}=64$ the factor $r$ is below one and input scaling is switched off, so S equals naive.}\label{tab:dim}
+\begin{tabular}{@{}lcccccc@{}}\toprule
+& \multicolumn{2}{c}{Naive} & \multicolumn{2}{c}{Gradient balancing} & \multicolumn{2}{c}{Input scaling}\\\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$D_\mathrm{img}$ & AUROC & Ratio & AUROC & Ratio & AUROC & Ratio\\\midrule
+64 & \CCNaiveXsixfourXauc & \CCNaiveXsixfourXratio & \CCNaivePBXsixfourXauc & \CCNaivePBXsixfourXratio & \CCNaivePSXsixfourXauc & \CCNaivePSXsixfourXratio\\
+512 & \CCNaiveXfiveonetwoXauc & \CCNaiveXfiveonetwoXratio & \CCNaivePBXfiveonetwoXauc & \CCNaivePBXfiveonetwoXratio & \CCNaivePSXfiveonetwoXauc & \CCNaivePSXfiveonetwoXratio\\
+2048 & \CCNaiveXtwozerofoureightXauc & \CCNaiveXtwozerofoureightXratio & \CCNaivePBXtwozerofoureightXauc & \CCNaivePBXtwozerofoureightXratio & \CCNaivePSXtwozerofoureightXauc & \CCNaivePSXtwozerofoureightXratio\\\midrule
+64, input $\times\sqrt{32}$ & \CCNaivenormtwozerofoureightXsixfourXauc & \CCNaivenormtwozerofoureightXsixfourXratio & \CCNaivePBnormtwozerofoureightXsixfourXauc & \CCNaivePBnormtwozerofoureightXsixfourXratio & -- & --\\\bottomrule
+\end{tabular}\end{table}
+v1.0.0 concluded that dimensional asymmetry alone is sufficient to cause the failure. Standardised inputs have a norm that grows with $\sqrt{D_\mathrm{img}}$, so dimension and norm were confounded in that sweep. We separated them (Table~\ref{tab:dim}). Naive fusion fell from \CCNaiveXsixfourXauc{} at 64 dimensions to \CCNaiveXtwozerofoureightXauc{} at 2048. Keeping 64 dimensions but multiplying the input by $\sqrt{32}$, which gives it the norm of a 2048-dimensional input, produced the same fall, to \CCNaivenormtwozerofoureightXsixfourXauc. Conversely, with input scaling the 2048-dimensional model outperformed the 64-dimensional one by \CXNaivePStwozerofoureightVsNaivesixfour. In this simulator, high dimension does no harm once the input norm is controlled.
+
+\subsection{The ranking survives tuning}
+Tuning narrowed the differences without changing the order. On the ten held-out cohorts, AUROC was \DXNaiveXtest{} for naive fusion, \DXNaivePBXtest{} for gradient balancing and \DXNaivePSXtest{} for input scaling. Balancing remained below input scaling, with a difference of \DXBVsS. Naive fusion and balancing both selected the lowest learning rate on the grid (0.0035), while input scaling kept the original recipe. We therefore extended the search downwards on all 20 cohorts, to learning rates of 0.00175 and 0.000875 and to three times as many epochs. Balancing did not improve on its best result from the original grid: the 20-cohort mean was \DBtopall{} there and at most \FBtop{} in this exploratory extension. Naive fusion reached at most \FNtop. A single learning rate shared by both branches did not replace a branch-specific one.
+
+Tuning does change one comparison. Tuned naive fusion exceeded genotype alone by \DXNaiveVsGenomicsLR, so the harm reported in Section~\ref{sec:geno} belongs to the original settings and is not an unavoidable property of concatenation.
+
+\subsection{Gate and orthogonalisation}
+Without input scaling, the gate helped: \pairsXGateVsNaive{} over the naive model and \pairsXGatePBVsNaivePB{} when gradients were balanced. The orthogonalisation loss did not help in either case: the changes were \pairsXMMOVsNaive{} and \pairsXMMOPBVsNaivePB. No gate or MMO cell matched input scaling alone. We did not test the gate or MMO in combination with input scaling as a single added factor.
+
+\begin{table}[t]\centering\footnotesize
+\caption{Primary stage: means over 20 cohorts at $D_\mathrm{img}=2048$. AUROC is given $\pm$ the half-width of its 95\% interval. ``Perm.'' is the fall in AUROC when genotype or image is permuted. ``Ratio'' is the raw image-to-genotype gradient-norm ratio before any balancing. Gap is AUROC in FST I--II minus V--VI. Sensitivity is for I--II / V--VI at 80\% overall specificity.}\label{tab:main}
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lccccccccc@{}}\toprule
+ & & & \multicolumn{2}{c}{Perm.} & & \multicolumn{3}{c}{AUROC by group} & \\\cmidrule(lr){4-5}\cmidrule(lr){7-9}
+Model & AUROC & Brier & Gen. & Img. & Ratio & I--II & V--VI & Gap & Sensitivity\\\midrule
+\rawinput table_main.tex
+\bottomrule
+\end{tabular}}\end{table}
+
+\subsection{The skin-tone result is mostly built in}
+\begin{figure}[t]\centering\includegraphics[width=\linewidth]{fig3_groups}
+\caption{(a) Variance contributed to the log-odds in Equation~\ref{eq:logit} by the main image and genotype terms, mean of 20 cohorts. (b) AUROC within the lightest and darkest simulated groups.}\label{fig:groups}\end{figure}
+v1.0.0 reported that the gap between groups I--II and V--VI fell from 0.0973 to $-$0.0005 and described this as near-perfect parity. Equation~\ref{eq:logit} explains most of it. The simulator weakens the image term and strengthens the genotype term in group V--VI, so genotype carries 5.5 times as much log-odds variance as the image there, against 0.6 times in group I--II (Figure~\ref{fig:groups}a). Any model that uses genotype will close the gap. Genotype-only regression reverses it (\gapXGenomicsLR).
+
+Reweighting adds a second caution. Adding group weights to the input-scaled model narrowed the gap from \gapXNaivePS{} to \gapXNaivePSPW. It did so by lowering AUROC in group I--II from \auconetwoXNaivePS{} to \auconetwoXNaivePSPW, while group V--VI stayed at \aucfivesixXNaivePS{} and \aucfivesixXNaivePSPW. This is levelling down, a known weakness of gap-based fairness criteria \citep{benitez2026}. An AUROC gap also says nothing about calibration or about errors at a decision threshold, and the 0.05 pass mark used in v1.0.0 had no external justification. We have dropped it.
+
+\section{Discussion}
+In this benchmark, the failure of naive fusion is a problem of step size. Standardising 2048 image features gives the image branch an input norm about 5.5 times that of the genotype branch, and its first layer then learns too fast relative to the other. Dividing the input by that factor, a one-line change, recovers more than the gate, the orthogonalisation loss, gradient balancing and image weight decay did here. This agrees with the wider finding that modalities need different optimisation rates \citep{wang2020,yao2022}. It is not evidence against adaptive gradient modulation or prototypical rebalancing \citep{peng2022,fan2023,chen2018gradnorm}: we tested one simple norm-matching rule on one small architecture.
+
+Three practical points follow. An ablation flag should change one thing, and a table of every setting in every cell is a cheap safeguard. A gradient-norm ratio should not be read as a measure of modality use, because forcing it to one left most of the loss in place. A fusion study should also report each modality alone, since without the genotype-only model we would have missed that naive fusion, as originally configured, was harmful.
+
+v1.0.0 called the failure a ``scalar--tensor barrier'' and attributed it to dimension. We retire the term. The mechanism is not a barrier, it is not caused by dimension here, and the phrase already has an unrelated meaning in gravitational physics.
+
+\section{Limitations}
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Synthetic data only.} There are no images, no image encoder and no patients. ``Lesions'', ``genotypes'' and ``Fitzpatrick groups'' are labels for simulated variables. Nothing here estimates clinical performance.
+\item \textbf{Recovery is partly by construction.} The simulator contains a strong genotype signal, so a method that uses genotype must improve. Genotype alone reached \aurocXGenomicsLR{} here, against 0.639 for the published 68-variant score in UK Biobank \citep{wong2023}. The effect sizes should not be transferred to real data.
+\item \textbf{Group effects are assumed.} The larger genotype effect in group V--VI is a modelling choice with no empirical basis. Skin type is also not ancestry, although the simulator ties them together.
+\item \textbf{One generator, one small architecture, one optimiser.} The 20 cohorts vary the random draws, not the structure. Adaptive optimisers, normalisation layers and larger encoders may behave differently.
+\item \textbf{Limited tuning.} The primary stage uses one training recipe, taken from v1.0.0. How the v1.0.0 settings were chosen was not recorded. The tuning stages use one learning rate shared by both branches. Naive fusion was still improving slightly at the lowest rate tried.
+\item \textbf{Protocol status.} The decision rule was fixed before the corrected runs but after the v1.0.0 results, and was not publicly registered. The learning-rate decomposition and the extended tuning grid are exploratory.
+\end{itemize}
+
+\section{Conclusion}
+The gain that ScalarTensor-Bench v1.0.0 attributed to gradient balancing came from rescaling the image input, which acts as a lower learning rate for the image branch. Gradient balancing adds nothing once that is done. The claims in v1.0.0 about gradient balancing, dimensional asymmetry and skin-tone parity are withdrawn.
+
+\section*{Statements}
+\textbf{Data and code availability.} Version 1.0.0 is archived on Zenodo (\doi{10.5281/zenodo.25403387}). The unified v1.2.0 repository---including the corrected 20-cohort experiment code, protocol, per-cohort results, and full out-of-fold prediction arrays (\texttt{*\_oof.npz})---is on GitHub (\href{https://github.com/KH3aled/ScalarTensor-Bench}{KH3aled/ScalarTensor-Bench}) and archived via Zenodo (\doi{10.5281/zenodo.25403386}). The lightweight code, protocol, and CSV/JSON result summaries are also supplied as ancillary files with this paper. All data are generated by the code.
+
+\noindent\textbf{Ethics.} No human participants, patient records, images or genetic samples were used. Ethical approval was not required.
+
+\noindent\textbf{Funding and competing interests.} The author received no specific funding for this work and declares no competing interests.
+
+\noindent\textbf{Author contributions.} KA conceived the benchmark, directed the study and is responsible for the manuscript.
+
+\noindent\textbf{Use of generative AI.} Generative AI tools, including Anthropic's Claude and Google Antigravity, were used substantially in this work: to write and debug code, to review the v1.0.0 code and identify the confound, to design, run and analyse the corrected experiment, to prepare figures and tables, and to draft and edit the manuscript. The author independently re-executed the key attribution verification script (\texttt{anc/src/verify\_key\_cell.py}) on local hardware (Windows 11 Pro, Python 3.12.10, NumPy 2.5.5) and verified exact reproduction. No AI tool is an author. The author takes full responsibility for the content.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Corrections to version 1.0.0}
+\begin{center}\small
+\begin{tabular}{@{}p{.47\linewidth}p{.47\linewidth}@{}}\toprule
+Statement in v1.0.0 & Correction\\\midrule
+Balanced gradient scaling alone is the primary driver of recovery. & Withdrawn. The cell bundled six changes. Input scaling carries the gain.\\\addlinespace
+Dimensional asymmetry alone is sufficient to induce gradient dominance. & Withdrawn. In this simulator the input norm is responsible.\\\addlinespace
+Balancing restores a unity gradient ratio. & True by construction, so not a result.\\\addlinespace
+Near-perfect skin-tone parity. & Withdrawn. The gap depends on assumed group effects, and AUROC parity is not clinical parity.\\\addlinespace
+The two-stage cascade is a falsification control. & Not a fair one. It received a noisy scalar score while fusion models received all 68 variants.\\\addlinespace
+The embedding and genotype design is ``calibrated''. & It is not calibrated to data.\\\addlinespace
+An independent auditor gate verified the results. & The gate reuses the project's own functions. It checks consistency, not validity.\\\bottomrule
+\end{tabular}\end{center}
+
+\section{Software}
+Corrected 20-cohort runs used Python 3.13.18 and NumPy 2.5.3 on Linux. Local author verification of \texttt{anc/src/verify\_key\_cell.py} ran on Windows 11 Pro with Python 3.12.10 and NumPy 2.5.5 (runtime 92.59\,s), reproducing the published key-cell AUROCs to four decimal places (all on: 0.7838; gradient balancing off: 0.7838; input scaling off: 0.7483). Setting all three scaling toggles together reproduces the v1.0.0 network bit for bit. Analytical gradients were checked against central finite differences, with a relative error below $10^{-5}$ in every tested configuration.
+\end{document}
